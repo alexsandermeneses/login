@@ -9,7 +9,7 @@ const users = [
     {
         id: 2,
         name: 'Lilian',
-        email: 'usercredenciaisincorretas.com',
+        email: 'usercredenciais@incorretas.com',
         password: 'credenciaisincorretas',
         expired: false
     },
@@ -24,7 +24,11 @@ const users = [
 
 export function signIn(providedEmail, providedPassword){
     
-    for(let i = 0; i < users.length; i++ ){//verificação de user com conta expirada e login success
+    if(!providedEmail || !providedPassword){
+        throw new Error('Insira email e senha');
+    }
+
+    for(let i = 0; i < users.length; i++ ){
         
         if(providedEmail === users[i].email){
 

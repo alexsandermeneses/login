@@ -1,0 +1,176 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 5,
+    "passes": 5,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-05-06T09:07:16.220Z",
+    "end": "2026-05-06T09:07:16.227Z",
+    "duration": 7,
+    "testsRegistered": 5,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "e6b94b52-e499-498c-9af0-86e284065e8b",
+      "title": "",
+      "fullFile": "C:\\Users\\asander.s\\Downloads\\login\\test\\login.test.js",
+      "file": "\\test\\login.test.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "caca68af-086b-486c-8ca4-4facfe71b293",
+          "title": "Teste para validar o login",
+          "fullFile": "C:\\Users\\asander.s\\Downloads\\login\\test\\login.test.js",
+          "file": "\\test\\login.test.js",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Deve validar se o usuário foi logado com successo",
+              "fullTitle": "Teste para validar o login Deve validar se o usuário foi logado com successo",
+              "timedOut": false,
+              "duration": 0,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "//Arrange\n        const providedEmail = 'usercredenciaiscorretas@gmail.com';\n        const providedPassword = 'credenciaiscorreta';\n        const expectedMessage = 'Login Realizado com sucesso';\n        \n        //Act\n        const loginSuccess = signIn(providedEmail, providedPassword);\n        \n        //Assert\n        assert.strictEqual(loginSuccess, expectedMessage);",
+              "err": {},
+              "uuid": "a6563209-57e3-40f3-b2f4-e4dd894eeda1",
+              "parentUUID": "caca68af-086b-486c-8ca4-4facfe71b293",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve validar se o usuário informou a senha errada",
+              "fullTitle": "Teste para validar o login Deve validar se o usuário informou a senha errada",
+              "timedOut": false,
+              "duration": 0,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "//Arrange\nconst providedEmail = 'usercredenciais@incorretas.com';\nconst providedPassword = 'credenciais';\nconst expectedMessage = 'Email ou senha inválidos';\n\n//Act && Assert\nassert.throws(() => {\n    signIn(providedEmail, providedPassword);\n\n},{\n\n    message : expectedMessage\n\n});",
+              "err": {},
+              "uuid": "f0703a0e-ac86-4207-b7e4-70dd5eae6e51",
+              "parentUUID": "caca68af-086b-486c-8ca4-4facfe71b293",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve validar que a conta está expirada",
+              "fullTitle": "Teste para validar o login Deve validar que a conta está expirada",
+              "timedOut": false,
+              "duration": 0,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "//Arrange\n        const providedEmail = 'usercontaexpirada@gmail.com';\n        const providedPassword = 'expirado';\n        const expectedMessage = 'Conta expirada';\n        \n        //Act\n        const expired = signIn(providedEmail, providedPassword);\n        \n        //Assert\n        assert.equal(expired, expectedMessage);",
+              "err": {},
+              "uuid": "5f5411c0-9af5-4153-b503-a26c4ffffc68",
+              "parentUUID": "caca68af-086b-486c-8ca4-4facfe71b293",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve validar se existe uma conta com as credenciais inseridas",
+              "fullTitle": "Teste para validar o login Deve validar se existe uma conta com as credenciais inseridas",
+              "timedOut": false,
+              "duration": 0,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "//Arrange\n        const providedEmail = 'emailnaoexiste@outlook.com';\n        const providedPassword = 'senhanaoexiste';\n        const expectedMessage = 'Usuário com as credenciais inseridas não existe.';\n        //Act && Assert\n        assert.throws(()=>{\n           \n            signIn(providedEmail,providedPassword);\n        \n        },{\n           \n            message: expectedMessage\n        \n        });",
+              "err": {},
+              "uuid": "7410e7fd-b275-4a62-b8ce-e57453baa882",
+              "parentUUID": "caca68af-086b-486c-8ca4-4facfe71b293",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve validar que o usuário inseriu email e senha",
+              "fullTitle": "Teste para validar o login Deve validar que o usuário inseriu email e senha",
+              "timedOut": false,
+              "duration": 0,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "//Arrange\nconst providedEmail = '';\nconst providedPassword = '';\nconst expectedMessage = 'Insira email e senha';\n//Act && Assert\nassert.throws(() =>{\n    signIn(providedEmail,providedPassword);\n},{\n    message : expectedMessage\n})",
+              "err": {},
+              "uuid": "2ed1d4bf-2934-46e9-9e43-19b921778e26",
+              "parentUUID": "caca68af-086b-486c-8ca4-4facfe71b293",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "a6563209-57e3-40f3-b2f4-e4dd894eeda1",
+            "f0703a0e-ac86-4207-b7e4-70dd5eae6e51",
+            "5f5411c0-9af5-4153-b503-a26c4ffffc68",
+            "7410e7fd-b275-4a62-b8ce-e57453baa882",
+            "2ed1d4bf-2934-46e9-9e43-19b921778e26"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 0,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "11.7.5"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.3.2"
+    }
+  }
+}

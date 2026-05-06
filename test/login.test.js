@@ -14,13 +14,13 @@ describe('Teste para validar o login', () => {
         const loginSuccess = signIn(providedEmail, providedPassword);
         
         //Assert
-        assert.equal(loginSuccess, expectedMessage);
+        assert.strictEqual(loginSuccess, expectedMessage);
     });
 
     it('Deve validar se o usuário informou a senha errada', () =>{
         
         //Arrange
-        const providedEmail = 'usercredenciaisincorretas.com';
+        const providedEmail = 'usercredenciais@incorretas.com';
         const providedPassword = 'credenciais';
         const expectedMessage = 'Email ou senha inválidos';
         
@@ -55,17 +55,32 @@ describe('Teste para validar o login', () => {
 
         //Arrange
         const providedEmail = 'emailnaoexiste@outlook.com';
+        const providedPassword = 'senhanaoexiste';
         const expectedMessage = 'Usuário com as credenciais inseridas não existe.';
 
         //Act && Assert
         assert.throws(()=>{
            
-            signIn(providedEmail);
+            signIn(providedEmail,providedPassword);
         
         },{
            
             message: expectedMessage
         
         });
+    });
+    it('Deve validar que o usuário inseriu email e senha', () => {
+        //Arrange
+        const providedEmail = '';
+        const providedPassword = '';
+        const expectedMessage = 'Insira email e senha';
+
+        //Act && Assert
+        assert.throws(() =>{
+            signIn(providedEmail,providedPassword);
+        },{
+            message : expectedMessage
+        })
+
     });
 });
